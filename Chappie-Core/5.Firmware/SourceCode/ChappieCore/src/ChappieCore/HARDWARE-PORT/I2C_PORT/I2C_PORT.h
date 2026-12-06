@@ -12,9 +12,9 @@
 /* I2C_PORT base class */
 class I2C_PORT {
     private:
-        uint8_t _dev_addr;
+        uint8_t _dev_addr = 0;
         #ifdef ARDUINO
-        TwoWire * _wire;
+        TwoWire * _wire = nullptr;
         #endif
     protected:
         /* Port interface */
@@ -25,7 +25,7 @@ class I2C_PORT {
         void     _I2C_init(uint8_t dev_addr);
         void     _I2C_checkDevAvl();
         #endif
-        void     _I2C_write1Byte(uint8_t addr, uint8_t data);
+        bool     _I2C_write1Byte(uint8_t addr, uint8_t data);
         void     _I2C_write16Bit(uint8_t addr, uint8_t data_1, uint8_t data_2);
         uint8_t  _I2C_read8Bit(uint8_t addr);
         uint16_t _I2C_read12Bit(uint8_t addr);
@@ -34,7 +34,7 @@ class I2C_PORT {
         uint16_t _I2C_read16Bit_lowFirst(uint8_t addr);
         uint32_t _I2C_read24Bit(uint8_t addr);
         uint32_t _I2C_read32Bit(uint8_t addr);
-        void     _I2C_readBuff(uint8_t addr, int size, uint8_t buff[]);
+        bool     _I2C_readBuff(uint8_t addr, int size, uint8_t buff[]);
     public:
         int I2C_dev_scan();
 };

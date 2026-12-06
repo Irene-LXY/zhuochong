@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-06",
+  "driver_assertions": 81,
+  "driver_failures": 0,
+  "method": "Actual driver sources compiled with mock peripheral interfaces on Windows; not electrical simulation",
+  "builds": {
+    "esp32s3box": {
+      "success": true,
+      "static_ram_bytes": 119008,
+      "flash_program_bytes": 615877,
+      "new_image_flashed": false
+    },
+    "network_only": {
+      "success": true,
+      "static_ram_bytes": 45964,
+      "flash_program_bytes": 737249,
+      "new_image_flashed": false
+    }
+  },
+  "not_covered": [
+    "AXP173 driver",
+    "SD card",
+    "physical display/touch/PWM/electrical timing"
+  ]
+}

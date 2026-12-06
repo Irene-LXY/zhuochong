@@ -1,104 +1,78 @@
-#ifndef _CTP_DRIVER_HPP_
+﻿#ifndef _CTP_DRIVER_HPP_
 #define _CTP_DRIVER_HPP_
 
 #include "../HARDWARE-PORT/HARDWARE_PORT.h"
 #include "Arduino.h"
+#include "board_pins.h"
 
-/* Hardware config */
 #define CTP_DEV_ADDR 0x15
-#define CTP_INT_PIN     3
-/* Software config */
+#define CTP_INT_PIN 3
+// Raw portrait coordinates. Verify orientation on the actual CST816 panel.
+#ifndef CTP_REVERS_XPOS
 #define CTP_REVERS_XPOS 0
-#define CTP_REVERS_YPOS 1
-#define CTP_REVERS_XY   0
-
+#endif
+#ifndef CTP_REVERS_YPOS
+#define CTP_REVERS_YPOS 0
+#endif
+#ifndef CTP_REVERS_XY
+#define CTP_REVERS_XY 0
+#endif
 
 class CTP : public I2C_PORT {
-    private:
-        int _x_pos;
-        int _y_pos;
-
-        /* CTP init */
-        void _init() {
-            /* Reset coordinate */
-            _reset_coor();
-
-            /* Shut down auto sleep */
-            _I2C_write1Byte(0xFE, 0xFF);
-            Serial.println("[CTP] auto sleep shut down");
-
-            /* Setup INT PIN */
-            // pinMode(CTP_INT_PIN, INPUT);
-            // Serial.println("[CTP] set int-pin input");
-            // _I2C_write1Byte(0xFA, 0B01000001);
-            // _I2C_write1Byte(0xED, 0xC8);
-        }
-
-        void _reset_coor() {
-            _x_pos = -1;
-            _y_pos = -1;
-        }
-
-        void _update_coor() {
-            // coor_x = _I2C_read12Bit(0x03);
-            // coor_y = _I2C_read12Bit(0x05);
-
-            uint8_t buff[4];
-            _I2C_readBuff(0x03, 4, buff);
-            // _x_pos = ((buff[0]&0x0F)<<8)|buff[1];
-            // _y_pos = ((buff[2]&0x0F)<<8)|buff[3];
-
-            #if CTP_REVERS_XY
-                _y_pos = ((buff[0]&0x0F)<<8)|buff[1];
-                _x_pos = ((buff[2]&0x0F)<<8)|buff[3];
-                #if CTP_REVERS_XPOS
-                    _x_pos = -(_x_pos ) + 280;
-                #endif
-                #if CTP_REVERS_YPOS
-                    _y_pos = -(_y_pos ) + 240;
-                #endif
-            #else
-                _x_pos = ((buff[0]&0x0F)<<8)|buff[1];
-                _y_pos = ((buff[2]&0x0F)<<8)|buff[3];
-            #endif
-        }
-
-
-    public:
-        /* CTP begin */
-        void begin(TwoWire * wire) {
-            _I2C_init(wire, CTP_DEV_ADDR);
-            /* Hold until init done */
-            while (_I2C_checkDevAvl()) {
-                Serial.println("[CTP] please touch screen to activate it");
-                delay(500);
+    int _x_pos = -1, _y_pos = -1;
+    bool _ready = false;
+    void _reset_coor() { _x_pos = -1; _y_pos = -1; }
+    bool _update_coor() {
+        uint8_t data[4]{};
+        _reset_coor();
+        if (!_ready || !_I2C_readBuff(0x03, 4, data)) return false;
+        int x = ((data[0] & 0x0F) << 8) | data[1];
+        int y = ((data[2] & 0x0F) << 8) | data[3];
+#if CTP_REVERS_XY
+        int temporary = x; x = y; y = temporary;
+#endif
+        if (x >= Board::LCD_WIDTH || y >= Board::LCD_HEIGHT) return false;
+#if CTP_REVERS_XPOS
+        x = Board::LCD_WIDTH - 1 - x;
+#endif
+#if CTP_REVERS_YPOS
+        y = Board::LCD_HEIGHT - 1 - y;
+#endif
+        _x_pos = x; _y_pos = y;
+        return true;
+    }
+public:
+    bool begin(TwoWire* wire, uint32_t timeout_ms = 3000) {
+        _ready = false; _reset_coor();
+        if (!wire) return false;
+        _I2C_init(wire, CTP_DEV_ADDR);
+        wire->setTimeOut(20);
+        const uint32_t start = millis();
+        while (_I2C_checkDevAvl()) {
+            const uint32_t elapsed = uint32_t(millis() - start);
+            if (elapsed >= timeout_ms) {
+                Serial.println("[CTP] initialization timed out; touch disabled");
+                return false;
             }
-            Serial.println("[CTP] init successful");
-            _init();
+            const uint32_t remaining = timeout_ms - elapsed;
+            delay(remaining < 25 ? remaining : 25);
         }
-
-        bool is_touched() {
-            // return !digitalRead(CTP_INT_PIN);
-            return _I2C_read8Bit(0x02) ? true : false;
-        }
-
-        void get_touch_pos(int * x_pos, int * y_pos) {
-            _update_coor();
-            *x_pos = _x_pos;
-            *y_pos = _y_pos;
-        }
-
-        void print_coordinate() {
-            if (is_touched()) {
-                _update_coor();
-            } else {
-                _reset_coor();
-            }
-            // _update_coor();
-            Serial.printf("X:%d Y:%d\r\n", _x_pos, _y_pos);
-        }
-
+        _ready = _I2C_write1Byte(0xFE, 0xFF);
+        return _ready;
+    }
+    bool is_touched() {
+        uint8_t fingers = 0;
+        return _ready && _I2C_readBuff(0x02, 1, &fingers) && fingers == 1;
+    }
+    bool get_touch_pos(int* x, int* y) {
+        if (!x || !y) return false;
+        const bool ok = _update_coor();
+        *x = _x_pos; *y = _y_pos;
+        return ok;
+    }
+    void print_coordinate() {
+        if (is_touched()) _update_coor(); else _reset_coor();
+        Serial.printf("X:%d Y:%d\r\n", _x_pos, _y_pos);
+    }
 };
-
-
 #endif

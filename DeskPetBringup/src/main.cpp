@@ -149,7 +149,7 @@ void printInfo() {
     Serial.println("[INFO] LCD/PMU/buzzer/SD deliberately disabled pending electrical verification");
 }
 void scanI2C() {
-    Wire.begin(Board::I2C_SDA,Board::I2C_SCL,100000);Wire.setTimeOut(20);
+    Wire.begin(Board::I2cSda,Board::I2cScl,100000);Wire.setTimeOut(20);
     Serial.println("[LOG] I2C address scan (ACK only, no PMU register writes)");
     for(uint8_t a=8;a<120;++a){Wire.beginTransmission(a);if(Wire.endTransmission()==0)Serial.printf("[I2C] 0x%02X\n",a);}
 }

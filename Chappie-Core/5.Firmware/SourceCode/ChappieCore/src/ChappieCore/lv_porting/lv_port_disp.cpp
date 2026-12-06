@@ -97,39 +97,30 @@ void lv_port_disp_init(void)
     // static lv_color_t buf_2_2[MY_DISP_HOR_RES * 24];                        /*An other buffer for 10 rows*/
     // lv_disp_draw_buf_init(&draw_buf_dsc_2, buf_2_1, buf_2_2, MY_DISP_HOR_RES * 24);   /*Initialize the display buffer*/
 
+    static lv_disp_draw_buf_t draw_buf;
+    static lv_color_t internal_a[MY_DISP_HOR_RES * 24];
+    static lv_color_t internal_b[MY_DISP_HOR_RES * 24];
+    lv_color_t* buffer_a = internal_a;
+    lv_color_t* buffer_b = internal_b;
+    uint32_t capacity = MY_DISP_HOR_RES * 24;
+    bool full_buffer = false;
+
     #if CHAPPIE_CORE_LVGL_USE_PSRAM
-
-    /* Example for 3) also set disp_drv.full_refresh = 1 below*/
-    static lv_disp_draw_buf_t draw_buf_dsc_3;
-    // static lv_color_t buf_3_1[MY_DISP_HOR_RES * MY_DISP_VER_RES];            /*A screen sized buffer*/
-    // static lv_color_t buf_3_2[MY_DISP_HOR_RES * MY_DISP_VER_RES];            /*Another screen sized buffer*/
-    
-
-    /* Try to get buffer from PSRAM */
-    lv_color_t * buf_3_1 = (lv_color_t *)ps_malloc(MY_DISP_HOR_RES * MY_DISP_VER_RES * sizeof(lv_color_t));
-    lv_color_t * buf_3_2 = (lv_color_t *)ps_malloc(MY_DISP_HOR_RES * MY_DISP_VER_RES * sizeof(lv_color_t));
-
-    /* If something wrong */
-    if ((buf_3_1 == NULL) || (buf_3_2 == NULL)) {
-        Serial.printf("[LVGL] malloc buffer from PSRAM error\r\n");
-        while (1)
-            delay(1000);
-    } else {
-        Serial.printf("[LVGL] malloc buffer from PSRAM successful\r\n");
-        Serial.printf("[LVGL] free PSRAM: %d\r\n", ESP.getFreePsram());
+    if (psramFound()) {
+        const size_t bytes = MY_DISP_HOR_RES * MY_DISP_VER_RES * sizeof(lv_color_t);
+        lv_color_t* ps_a = (lv_color_t*)ps_malloc(bytes);
+        lv_color_t* ps_b = (lv_color_t*)ps_malloc(bytes);
+        if (ps_a && ps_b) {
+            buffer_a = ps_a; buffer_b = ps_b;
+            capacity = MY_DISP_HOR_RES * MY_DISP_VER_RES;
+            full_buffer = true;
+        } else {
+            free(ps_a); free(ps_b);
+            Serial.println("[LVGL] PSRAM buffer unavailable; using internal partial buffers");
+        }
     }
-    
-    lv_disp_draw_buf_init(&draw_buf_dsc_3, buf_3_1, buf_3_2,
-                          MY_DISP_VER_RES * LV_VER_RES_MAX);   /*Initialize the display buffer*/
-
-    #else
-
-    static lv_disp_draw_buf_t draw_buf_dsc_2;
-    static lv_color_t buf_2_1[MY_DISP_HOR_RES * 24];                        /*A buffer for 10 rows*/
-    static lv_color_t buf_2_2[MY_DISP_HOR_RES * 24];                        /*An other buffer for 10 rows*/
-    lv_disp_draw_buf_init(&draw_buf_dsc_2, buf_2_1, buf_2_2, MY_DISP_HOR_RES * 24);   /*Initialize the display buffer*/
-
     #endif
+    lv_disp_draw_buf_init(&draw_buf, buffer_a, buffer_b, capacity);
 
 
     /*-----------------------------------
@@ -152,14 +143,10 @@ void lv_port_disp_init(void)
     // disp_drv.draw_buf = &draw_buf_dsc_1;
     // disp_drv.draw_buf = &draw_buf_dsc_2;
 
-    #if CHAPPIE_CORE_LVGL_USE_PSRAM
-    disp_drv.draw_buf = &draw_buf_dsc_3;
-    #else
-    disp_drv.draw_buf = &draw_buf_dsc_2;
-    #endif
+    disp_drv.draw_buf = &draw_buf;
     
     /*Required for Example 3)*/
-    disp_drv.full_refresh = 1;
+    disp_drv.full_refresh = full_buffer ? 1 : 0;
 
 
     /* Set LVGL software rotation */
@@ -213,7 +200,7 @@ void disp_disable_update(void)
  *'lv_disp_flush_ready()' has to be called when finished.*/
 static void disp_flush(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_color_t * color_p)
 {
-    // if(disp_flush_enabled) {
+    if(disp_flush_enabled) {
         /*The most simple case (but also the slowest) to put all pixels to the screen one-by-one*/
 
         // int32_t x;
@@ -233,7 +220,7 @@ static void disp_flush(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_colo
         tft.setAddrWindow( area->x1, area->y1, w, h );
         tft.pushColors( ( uint16_t * )&color_p->full, w * h, true );
         tft.endWrite();
-    // }
+    }
 
     /*IMPORTANT!!!
      *Inform the graphics library that you are ready with the flushing*/

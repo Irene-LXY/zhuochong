@@ -32,9 +32,9 @@ inline void GPIO_PORT::_GPIO_write(uint8_t pin, uint8_t state) {
  * @param pin 
  */
 void GPIO_PORT::_GPIO_PWM_init(uint8_t pin, uint8_t channel) {
-    ledcAttachPin(pin, channel);
     ledcSetup(channel, PWM_FREQ, PWM_RESOLUTION);
     ledcWrite(channel, 0);
+    ledcAttachPin(pin, channel);
 }
 
 /**

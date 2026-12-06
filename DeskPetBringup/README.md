@@ -96,8 +96,11 @@ python -X utf8 tools\flash.py --env network_only --port COM5 --write
 ```powershell
 cmd /c sim\build_sim.cmd
 python -X utf8 sim\test_portal.py
+python -X utf8 sim\drivers\run_tests.py
 ```
 
+- 底层驱动直接编译实际固件中的 I²C、触摸、PWM 与显示适配代码，在模拟接口上运行 81 项断言，全部通过。覆盖外设缺失、通信失败、坐标越界及 PSRAM 分配失败等路径，详见[底层驱动仿真测试报告](底层驱动仿真测试报告.md)。
+- `esp32s3box` 显示环境已使用实际 ESP32-S3 工具链交叉编译通过，可运行 `python -X utf8 tools\build_firmware.py --env esp32s3box` 复现。它尚未在连接显示外设的板上验收。
 - C++状态机在 Windows 本机实际运行，包括超时、保存失败、断线重连和毫秒计数回绕。
 - HTTP测试通过真实的本地网页服务器请求验证提交、查询和失败路径。
 - 这不是 ESP32 指令级仿真，不验证射频、Flash实际读写、PSRAM真实容量、触摸、显示和 PMU 电压。
@@ -107,7 +110,7 @@ python -X utf8 sim\test_portal.py
 
 1. 基础固件真机烧录、独立启动、内存识别、手机配网。
 2. 根据最终硬件方案增加 PMU 初始化，再进行低速屏幕点亮和触摸测试。
-3. 将 LVGL 纳入工程，采用内部 RAM 小缓冲、局部刷新，先保证不依赖 PSRAM 也能显示。
+3. 显示驱动已加入内部 RAM 小缓冲、局部刷新降级路径，接屏后验证 PSRAM 和实际显示效果。
 4. 实现番茄钟、桌宠、日历页面；番茄钟使用单调计时，不依赖网络校时。
 5. 接入 SNTP 和天气服务。日历月历本地计算，网络只提供当前日期/时间。
 6. 最后按需要做电脑配置工具。没有必要先安装 Arduino IDE、Keil、CH340驱动或独立图形烧录工具。

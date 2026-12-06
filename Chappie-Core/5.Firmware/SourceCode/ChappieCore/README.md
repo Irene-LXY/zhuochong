@@ -1,10 +1,15 @@
-#### 编译该源码需要注意 src/ChappieCore/replacement/  中的两个替换文件
-- lv_conf.h  放在lvgl库文件夹的同一目录：  .pio/libdeps/esp32s3box
-- lv_fs_fatfs.c  放在：  .pio/libdeps/esp32s3box/lvgl/src/extra/libs/fsdrv  替换原文件
+﻿# 固件工程
 
-##### ~~最近发现esp32s3box这个板子的工程编译会报sdkconfig.h not found错误，如果有arduino工程需求，最好先选用别的esp32s3开发板：~~
+默认使用 `network_only`：只测试 USB 串口和手机浏览器配网，不初始化未接外设。具体见 `NETWORK_ONLY.md`。
 
-- ~~将 platformio.ini 里的 board = esp32s3box 改为 board = esp32-s3-devkitc-1 等~~
-- ~~更改开发板后psram会申请失败，需要将 src/ChappieCore/ChappieCore_config.h 里的 \#define CHAPPIE_CORE_LVGL_USE_PSRAM     1 改成0~~
+显示环境 `esp32s3box` 使用项目自带的 `include/lv_conf.h`，无需修改 `.pio/libdeps`。首版关闭 FATFS、PNG、GIF，使用 C 数组资源。`src/ChappieCore/replacement/` 保留为原始模板，当前无需复制替换。
 
-​	删除 C:\Users\<user>\.platformio 文件夹，重新编译即可
+LVGL 固定官方仓库 v8.3.1 标签（9024b72），LovyanGFX 固定 0.4.18。显示环境排除 `network_only.cpp`，避免两套 setup/loop 同时参与链接。
+
+底层逻辑仿真在工作区 `DeskPetBringup` 目录运行：
+
+```powershell
+python -X utf8 sim\drivers\run_tests.py
+```
+
+该测试编译本工程的实际 I2C、CST816、PWM、显示刷新及缓冲代码，外设接口由电脑模拟。实际接线、电压、触摸方向、SPI频率和声音效果仍需实物验证。

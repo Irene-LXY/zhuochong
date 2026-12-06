@@ -207,8 +207,7 @@ static void touchpad_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data)
     //     data->state = LV_INDEV_STATE_REL;
     // }
 
-    if(ctp.is_touched()) {
-        ctp.get_touch_pos(&x_pos, &y_pos);
+    if(ctp.is_touched() && ctp.get_touch_pos(&x_pos, &y_pos)) {
         // Serial.printf("X:%d Y:%d\n", x_pos, y_pos);
         data->point.x = x_pos;
         data->point.y = y_pos;

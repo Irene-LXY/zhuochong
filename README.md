@@ -17,6 +17,8 @@
 | 无线扫描 | 真机扫描到附近2.4 GHz网络 |
 | 局域网通信 | 电脑Ping设备4次全部收到回复 |
 | 软件逻辑测试 | 22项共用C++状态机检查、13项本地HTTP检查通过 |
+| 底层驱动模拟检查 | 81项断言通过，覆盖I²C、触摸、PWM和显示缓冲降级 |
+| 显示固件编译 | `esp32s3box` 实际ESP32-S3交叉编译通过，未进行屏幕实物验收 |
 
 重启实测中第一次连接超时，自动重试后约46秒时确认连接成功。上述结果不代表已验证外网访问、SNTP、天气API、PSRAM容量或显示触摸硬件。
 
@@ -82,10 +84,15 @@ Windows安装Visual Studio 2022 C++桌面开发工具后，在`DeskPetBringup`�
 ```powershell
 cmd /c sim\build_sim.cmd
 python -X utf8 sim\test_portal.py
+python -X utf8 sim\drivers\run_tests.py
 python -X utf8 sim\portal_sim.py
 ```
 
 浏览器打开 `http://127.0.0.1:8765`，模拟网络为 `DemoHome-2.4G`，公开测试密码为 `deskpet123`。仿真采用与本次固件一致的C++状态机，射频、DHCP和NVS由模拟结果替代；不等于整板电气仿真。无需在模拟网页填写真实凭据。
+
+底层测试编译实际驱动源码，以模拟接口覆盖设备缺失、总线错误、触摸坐标边界、PSRAM缺失与分配失败。已修复触摸无限等待、I²C错误数据及显示缓冲降级等问题，详见[测试报告](DeskPetBringup/底层驱动仿真测试报告.md)。81为各场景累计断言数。AXP173电源驱动尚未实现，SD卡未纳入本次测试。
+
+显示环境可在 `DeskPetBringup` 中运行 `python -X utf8 tools\build_firmware.py --env esp32s3box` 复现编译；屏幕供电和接线确认后再进行实物验证。LVGL固定官方Git标签v8.3.1，配置文件位于工程include目录。
 
 ## 后续工作
 

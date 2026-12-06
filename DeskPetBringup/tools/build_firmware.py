@@ -11,11 +11,12 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--env',choices=['bringup','no_psram','network_only'],default='network_only')
+    parser.add_argument('--env',choices=['bringup','no_psram','network_only','esp32s3box'],default='network_only')
     parser.add_argument('--pio',default=str(Path(os.environ.get('USERPROFILE',str(Path.home()))) / '.platformio/penv/Scripts/platformio.exe'))
     args=parser.parse_args()
-    source_root=ROOT.parent/'Chappie-Core/5.Firmware/SourceCode/ChappieCore' if args.env=='network_only' else ROOT
-    stage=Path(tempfile.gettempdir())/('DeskPetOriginalBuild' if args.env=='network_only' else 'DeskPetBringupBuild')
+    original=args.env in ['network_only','esp32s3box']
+    source_root=ROOT.parent/'Chappie-Core/5.Firmware/SourceCode/ChappieCore' if original else ROOT
+    stage=Path(tempfile.gettempdir())/('DeskPetOriginalBuild' if original else 'DeskPetBringupBuild')
     stage.mkdir(parents=True,exist_ok=True)
     if not str(stage).isascii(): raise SystemExit('TEMP must be an ASCII path for the ESP32 toolchain.')
     # Fresh source subdirectories avoid silently compiling stale copied files.
@@ -40,6 +41,10 @@ def main():
     binary_dir=stage/'.pio/build'/args.env
     for filename in ['firmware.bin','firmware.elf','bootloader.bin','partitions.bin']:
         shutil.copy2(binary_dir/filename,out/filename)
+    if not (binary_dir/'flash_plan.json').exists():
+        print('ARTIFACTS:',out)
+        print('BUILD PASSED; hardware flashing NOT tested.')
+        return
     plan=json.loads((binary_dir/'flash_plan.json').read_text(encoding='utf-8'))
     for item in plan['images']:
         source=Path(item.pop('source'))

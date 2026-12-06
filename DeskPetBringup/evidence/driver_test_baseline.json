@@ -1,0 +1,49 @@
+[
+  {
+    "mode": "psram",
+    "args": [],
+    "exit_code": 1,
+    "stdout": "PASS I2C reads 8-bit register\nPASS I2C reads big-endian 16 bits\nPASS I2C reads little-endian 16 bits\nPASS I2C assembles 24 bits\nPASS I2C assembles unsigned 32-bit high-bit value\nFAIL I2C masks low nibble of packed 12-bit ADC\nFAIL I2C masks low five bits of packed 13-bit ADC\nPASS I2C register write reaches addressed device\nFAIL I2C NACK never looks like valid register data\nFAIL I2C short read clears entire output\nPASS touch present initializes\nPASS touch sleep register configured\nPASS zero touches releases pointer\nPASS single touch is detected\nFAIL invalid touch count is rejected\nFAIL touch bus error releases pointer\nPASS touch ignores event bits and decodes bottom right\nPASS touch top left coordinate remains valid\nFAIL out-of-panel coordinate is rejected\nFAIL truncated coordinate packet cannot become touch\n  exception=unbounded delay\nFAIL missing touch returns within 3-second budget\nFAIL missing touch never reports finger\nPASS touch can appear during bounded startup retries\n  exception=unbounded delay\nFAIL missing touch timeout handles millis wrap\nPASS PWM initializes configured channel off\nFAIL PWM timer configured before pin attach\nPASS PWM full duty routed to intended channel\nPASS buzzer test does not use backlight channel 7\nRESULT 16 passed, 12 failed (mock peripherals, real driver source)\n",
+    "stderr": ""
+  },
+  {
+    "mode": "psram",
+    "args": [
+      "--display",
+      "normal"
+    ],
+    "exit_code": 1,
+    "stdout": "PASS display initialization returns when memory unavailable\nPASS display dimensions match hardware\nPASS draw buffer reports exact allocated pixel capacity\nPASS partial buffers never enable full refresh\nPASS partial PSRAM allocation is released\nPASS LCD SPI pins match board map\nPASS LCD grounded CS and shared reset match map\nPASS LCD dimensions offset and backlight match map\nPASS flush writes correct rectangle and pixel count\nFAIL disabled refresh sends no SPI pixels but acknowledges LVGL\nFAIL refresh can resume\nRESULT 9 passed, 2 failed (mock peripherals, real driver source)\n",
+    "stderr": ""
+  },
+  {
+    "mode": "psram",
+    "args": [
+      "--display",
+      "missing"
+    ],
+    "exit_code": 1,
+    "stdout": "  exception=unbounded delay\nFAIL display initialization returns when memory unavailable\nRESULT 0 passed, 1 failed\n",
+    "stderr": ""
+  },
+  {
+    "mode": "psram",
+    "args": [
+      "--display",
+      "partial"
+    ],
+    "exit_code": 1,
+    "stdout": "  exception=unbounded delay\nFAIL display initialization returns when memory unavailable\nRESULT 0 passed, 1 failed\n",
+    "stderr": ""
+  },
+  {
+    "mode": "internal",
+    "args": [
+      "--display",
+      "internal"
+    ],
+    "exit_code": 1,
+    "stdout": "PASS display initialization returns when memory unavailable\nPASS display dimensions match hardware\nFAIL draw buffer reports exact allocated pixel capacity\nFAIL partial buffers never enable full refresh\nPASS partial PSRAM allocation is released\nPASS LCD SPI pins match board map\nPASS LCD grounded CS and shared reset match map\nPASS LCD dimensions offset and backlight match map\nPASS flush writes correct rectangle and pixel count\nFAIL disabled refresh sends no SPI pixels but acknowledges LVGL\nFAIL refresh can resume\nRESULT 7 passed, 4 failed (mock peripherals, real driver source)\n",
+    "stderr": ""
+  }
+]

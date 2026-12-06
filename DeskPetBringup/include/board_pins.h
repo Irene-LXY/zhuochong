@@ -2,7 +2,7 @@
 // Source: hardware PDF pp. 9, 10, 14-15, 23, 28, 30 (1-based).
 // GPIO numbers, NOT WROOM module pad numbers. Pending final hardware sign-off.
 namespace Board {
-constexpr int I2C_SDA = 11, I2C_SCL = 12;
+constexpr int I2cSda = 11, I2cScl = 12;
 constexpr int LCD_SCLK = 14, LCD_MOSI = 13, LCD_DC = 21;
 constexpr int SHARED_LCD_TOUCH_RESET = 10;
 constexpr int LCD_CS = -1; // Physically grounded; not a software-controlled pin.

@@ -4,7 +4,9 @@
 /* Config */
 #define CHAPPIE_CORE_VERSION            "v1"
 #define CHAPPIE_CORE_USE_LVGL           1
+#ifndef CHAPPIE_CORE_LVGL_USE_PSRAM
 #define CHAPPIE_CORE_LVGL_USE_PSRAM     1
+#endif
 
 
 
