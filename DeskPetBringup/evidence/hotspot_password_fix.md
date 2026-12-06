@@ -1,0 +1,1 @@
+Hotspot password changed across restarts in the initial test firmware. Fixed by generating once and persisting the key in NVS. Serial probe now configures DTR/RTS before opening the port. Recompiled and flashed successfully; same hotspot password observed before and after a deliberate hardware reset. Router connection remains pending.

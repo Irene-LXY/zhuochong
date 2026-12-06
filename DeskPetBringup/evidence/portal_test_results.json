@@ -1,0 +1,54 @@
+[
+  {
+    "test": "serves actual portal HTML with simulation label",
+    "passed": true
+  },
+  {
+    "test": "mock scan displays selectable network",
+    "passed": true
+  },
+  {
+    "test": "reject empty SSID",
+    "passed": true
+  },
+  {
+    "test": "enforce UTF-8 SSID 32-byte limit",
+    "passed": true
+  },
+  {
+    "test": "reject short WPA password",
+    "passed": true
+  },
+  {
+    "test": "accept candidate without blocking HTTP",
+    "passed": true
+  },
+  {
+    "test": "reject duplicate submit during connection",
+    "passed": true
+  },
+  {
+    "test": "successful simulated DHCP saves credentials",
+    "passed": true
+  },
+  {
+    "test": "status does not expose passwords",
+    "passed": true
+  },
+  {
+    "test": "reconfigure available without deleting prior config",
+    "passed": true
+  },
+  {
+    "test": "accept bad-password test candidate",
+    "passed": true
+  },
+  {
+    "test": "20-second failure retains old configuration and AP",
+    "passed": true
+  },
+  {
+    "test": "failure returns actionable message",
+    "passed": true
+  }
+]

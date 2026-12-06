@@ -1,0 +1,23 @@
+﻿PASS first boot opens AP
+PASS candidate accepted
+PASS duplicate connection rejected
+PASS connection remains nonblocking before deadline
+PASS timeout does not persist bad credentials and retains AP
+PASS saved config connects without AP
+PASS DHCP success establishes router connection
+PASS reconfigure timeout preserves old config
+PASS save requested only after IP obtained
+PASS NVS error does not claim success or delete old config
+PASS successful save keeps AP for result delivery
+PASS AP grace interval
+PASS close AP after grace interval
+PASS lost Wi-Fi enters offline
+PASS retry does not busy-loop
+PASS retry uses saved config
+PASS retry backoff doubles
+PASS recovery resets backoff
+PASS timeout handles millis wraparound
+PASS weather failure is not a Wi-Fi failure (separate service)
+PASS retry backoff capped at 60 seconds
+PASS first save failure remains unconfigured
+RESULT 22 checks passed; shared C++ logic, not chip emulation
