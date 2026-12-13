@@ -1,0 +1,199 @@
+{
+  "received_date": "2026-12-13",
+  "source": "User-supplied teammate CatMate application source package",
+  "original_files": [
+    {
+      "path": "platformio.ini",
+      "sha256": "c2d402826b7046d9cc921fd0a7223e2aa7ec86e012e6734e58336cc44c48ef68"
+    },
+    {
+      "path": "README.md",
+      "sha256": "3825fe1dcc345f1e8e01fa2796739362deb48989878988edeb32a9fb2167a7d1"
+    },
+    {
+      "path": "十秒体验.command",
+      "sha256": "229e2e4d5572f260574c188a3085baa5377d84ce607a7399059eee2c2753b876"
+    },
+    {
+      "path": "启动模拟器.command",
+      "sha256": "56add3e4d4483837ab354a8a36bb5fbfb8c8d10f07c974d2adc4d07075353728"
+    },
+    {
+      "path": "assets/cat_digits.c",
+      "sha256": "02b79ebfd2dda8179cfd9bf8d91d15aab8c48b15884f4b47e352d31049e65460"
+    },
+    {
+      "path": "assets/cat_focus.c",
+      "sha256": "279b144ff505915cf2b7b25a6b70356af8caf7563e961afc86195c95c21c9265"
+    },
+    {
+      "path": "assets/cat_idle.c",
+      "sha256": "b8dec41f062bf88ff79d8c65c5931da13c102315c45339c4cbdd2543787b9cbe"
+    },
+    {
+      "path": "assets/cat_joy.c",
+      "sha256": "0c69eb6813b196f152bfc43f8fc620cffc9b9325bc5912fbdbe04c7d103f972e"
+    },
+    {
+      "path": "assets/cat_pat.c",
+      "sha256": "fbf4ff4b12315219756738852bf3148b6f68b8362d84e43efe1094dd27761ba5"
+    },
+    {
+      "path": "assets/cat_rest.c",
+      "sha256": "0d608def52fd7d0f865c8312f1a21ab557f6716201307d1da19ab9be475b6839"
+    },
+    {
+      "path": "assets/cat_small.c",
+      "sha256": "a0846ef246f1602e733e75a497595135680ce6ddab1ebaa151bfcb5a76eb48ab"
+    },
+    {
+      "path": "assets/cat_text.c",
+      "sha256": "32db1a7573996bafb8c30b77f49c74e81e8a3c1d0ec60c4d3d430a2a86ab989a"
+    },
+    {
+      "path": "assets/cat_thumbs.c",
+      "sha256": "bbea9dc41c0747dbe419a54fd4c52eb3732527e4836631f5253683f84bebd23e"
+    },
+    {
+      "path": "assets/cat_title.c",
+      "sha256": "316d500836ccd91e95d1326e08b3083f52eca8c63b306b64f0c5ecf9f51e97cd"
+    },
+    {
+      "path": "assets/OFL.txt",
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "assets/weather_icons.c",
+      "sha256": "05e37ffd5cc5ee3d6190ed61a021923391a0d086398d05bd283577c7a3487ac6"
+    },
+    {
+      "path": "bench/board.py",
+      "sha256": "77b89ce7cc8ecc95e2e969e9450e8642fa399f3d5aedf604e06863af42958f5d"
+    },
+    {
+      "path": "bench/logic.cpp",
+      "sha256": "05dc590b38c3e780d2729e25f8390dca54be5a97873fe72c947770e4526a3efd"
+    },
+    {
+      "path": "bench/logic.py",
+      "sha256": "a19ba6abca6bd5c07473408fc94fbffb5398f31c161cec90536ccf940732b49c"
+    },
+    {
+      "path": "bench/main.cpp",
+      "sha256": "92ea73e0c433a7ec7b7d970d0529de9f7de7bff2b25da0dd7d547aef316a804f"
+    },
+    {
+      "path": "bench/package_image.py",
+      "sha256": "df9da00c2b899c8943724eb86dc6641494992b5f07af059b3dbb36e74d2115ee"
+    },
+    {
+      "path": "bench/README.md",
+      "sha256": "5b1c6c7c562b2503b57a6f4a044b59d0b95ee5e5b5edc5923a45eefdaddb39db"
+    },
+    {
+      "path": "bench/spi_display.hpp",
+      "sha256": "94c42ccf1ea6b9e8f3aa9130bb869cb06efd65ad0ab9857ba0bd24ad635ec62c"
+    },
+    {
+      "path": "bench/unpack_lvgl.py",
+      "sha256": "8cc182a6179c5f2aa1abfdb2749c0abdd80219a79c8ab101bf79b37b88a4edc5"
+    },
+    {
+      "path": "docs/桌宠过渡.gif",
+      "sha256": "cf71627dcf672c82c3e984d95399cbcd912efd269f128577f0ccdc627bc31c3f"
+    },
+    {
+      "path": "docs/硬件资料与IO接口.csv",
+      "sha256": "38ae188204280c75009132ce625d8e9feadf4cdec248ebecc456293874c913ef"
+    },
+    {
+      "path": "sim/CMakeLists.txt",
+      "sha256": "690b575b37f33f7607757b7dddb92c47c6eb4d7a0f5830b1ae4ad32d8d81b391"
+    },
+    {
+      "path": "sim/desktop_services.cpp",
+      "sha256": "88edcdb4d0d0036dc9aa0b2323fd25b582a346b42e3a0d55eb02fd94ffc9d489"
+    },
+    {
+      "path": "sim/desktop_services.hpp",
+      "sha256": "18f1bf51d8a6d9db9c8ecd6b3e699fbb89c54a771b99ff76bbb9ebe374aa80eb"
+    },
+    {
+      "path": "sim/https_mac.cpp",
+      "sha256": "78b9b9499f3b380ad4eba0581c7644bfe539e9795aff53188c44f70a042ad6c3"
+    },
+    {
+      "path": "sim/https_windows.cpp",
+      "sha256": "9bfea19282266dd170dd4d7ea495fc6846e6b1d2af8e5cbad2fa1fa21f084bfe"
+    },
+    {
+      "path": "sim/lv_conf.h",
+      "sha256": "20669c1a0bfe2bed3c9b20e4c8d642f0cbb23f8e845f0816bd76864c63a881cd"
+    },
+    {
+      "path": "sim/mac.mm",
+      "sha256": "d0138f57746e3a5d0c94cf64b9dacb3e3c5b573a2b2cf32ab0d8765c375019b9"
+    },
+    {
+      "path": "sim/Makefile",
+      "sha256": "d5eefa9ffb51029d81b4b66cadf953b418382b61e7e6c05120fa62aa3f795f32"
+    },
+    {
+      "path": "sim/simulator_console.hpp",
+      "sha256": "4be7340b5b78594614967533eb43dd1948700ad4957b8764a496d21d9c778c18"
+    },
+    {
+      "path": "sim/test_services.cpp",
+      "sha256": "644c024e245d3c4e69093eabe7cf73a4b106042d60991258d65e2b4bd85cb4d0"
+    },
+    {
+      "path": "sim/test_timer.cpp",
+      "sha256": "413c927d74fee11b7f6f29e3b452bea4ca3b04e9aa46c219e5eca156e26c97e3"
+    },
+    {
+      "path": "sim/win32.cpp",
+      "sha256": "d43c4113e9ea049f2b57dec23412803ddad1c40654587f9970be2f7f75abcc4b"
+    },
+    {
+      "path": "src/pomodoro.hpp",
+      "sha256": "2df8d653459117dab99e2a3b313597b7a3b03b8c0bef24ea3d6a544a20072d77"
+    },
+    {
+      "path": "src/ui.cpp",
+      "sha256": "9df4c11eab2a4f58fc6e86c501a6e866513867ec127ba3b6e320381965a078fb"
+    },
+    {
+      "path": "src/ui.hpp",
+      "sha256": "d267478cabe6bc15898f19c14c71bb27e73ef1e7725b99e8969100fd5ac544ad"
+    },
+    {
+      "path": "ui_design/catmate_preview.py",
+      "sha256": "5388f1f45c6277fbc3db58f0c4d41d3adbc670508cabfe0e0d7e2156817e0342"
+    },
+    {
+      "path": "ui_design/catmate_ui_demo_v3.html",
+      "sha256": "56d6b14009c424d8879936ac103797211027be3011c07c9a96b00f7e2f9917e3"
+    },
+    {
+      "path": "ui_design/启动桌宠演示.command",
+      "sha256": "a06d3b79670fee6187ae49f7d02d473cb08b45a0747615418b8fed30c0b16c32"
+    },
+    {
+      "path": "vendor/lvgl-8.3.1.tgz",
+      "sha256": "df4d6b69c89a0c89e911e343e6fd38c9db5f526df558d2bcfc678e7d8a27df67"
+    },
+    {
+      "path": "vendor/SHA256SUMS",
+      "sha256": "ba9d6a911d22c47491dd8ccc4e19523a839125ce6a000aa489a278d112bd985e"
+    },
+    {
+      "path": "sim/third_party/picojson.h",
+      "sha256": "c591e04f0442eafdf299c571fb8fee81b4ef90e38a6be6886c0b1fad82b5330c"
+    }
+  ],
+  "integration_changes": [
+    "sim/CMakeLists.txt: enable UTF-8 MSVC compilation and register provided timer/services tests",
+    "README.md: add repository integration notes"
+  ],
+  "original_application_sources_modified": false
+}

@@ -1,0 +1,27 @@
+﻿模块,信号,ESP32-S3 GPIO,U1 模组焊盘,主控方向,对端或连接点,上层用途与交接条件
+LCD SPI,LCD_SDA / MOSI,13,21,输出,LCD1-10,发送命令数据；本网络是 SPI
+LCD SPI,LCD_SCL / SCLK,14,22,输出,LCD1-9,SPI3_HOST，参考模式2；首板约5 MHz起测，80 MHz为上游配置
+LCD SPI,LCD_DC,21,23,输出,LCD1-7,区分命令和像素数据
+LCD SPI,LCD_CS,无,—,固定接地,LCD1-8,板级配置 -1；不要再分配片选 GPIO
+显示与触摸,LCD_RST / TP_RST,10,18,输出,LCD1-11 与 15,共享低有效复位；由一处统一复位然后初始化两设备
+背光,LCD_BL,48,25,PWM 输出,Q4 栅极；LCD1-2 为 LEDK,高电平点亮，Q4低侧开关；原驱动通道7，三色填充后开启
+共享 I2C,I2C_SDA,11,19,双向开漏,LCD1-14 与 AXP173 SDA,共用总线；AXP173 七位地址0x34，CST816T常用0x15
+共享 I2C,I2C_SCL,12,20,开漏时钟,LCD1-13 与 AXP173 SCK,100 kHz起测；核对软件上拉域与屏端输入限值
+触摸,TP_INT,3,15,输入,LCD1-16,复位保持输入；IRQ只通知任务，沿向待实测，亦可轮询
+蜂鸣器,BUZZ,46,16,PWM 输出,Q5 栅极 → MLT-5020,GPIO46复位默认低；上层传时长和 1–100% 音量；参考 4 kHz、满档约50% 占空比、到时归零；各档音量待 PCB 标定，与背光分用合适的定时器
+microSD,SD_SCLK,15,8,输出,CARD1-5,硬件组建议 SPI2_HOST；与常选中的屏幕分总线
+microSD,SD_MOSI,6,6,输出,CARD1-3,CMD / DI
+microSD,SD_MISO,16,9,输入,CARD1-7,DAT0 / DO
+microSD,SD_CS,5,5,输出,CARD1-2,DAT3 / CS；低有效
+microSD,SD_DET,17,10,输入,CARD1-9,卡座机械开关；实测插拔电平
+原生 USB,USB_D−,19,13,双向差分,USB1 A7/B7 经 D1,USB Serial/JTAG 与 CDC
+原生 USB,USB_D+,20,14,双向差分,USB1 A6/B6 经 D1,保持为 USB 专用
+UART0,TXD0,43,37,输出,CN2-4,接 3.3 V 逻辑串口模块 RX
+UART0,RXD0,44,36,输入,CN2-3,接 3.3 V 逻辑串口模块 TX
+UART0,GND / IPSOUT,无,—,地 / 电源,CN2-1 GND；CN2-2 IPSOUT,CN2-1 共地；CN2-2 调试时留空
+按键,BOOT,0,27,输入,SW3,按下接地；配合 SW2 下载
+按键,RESET,EN（非 GPIO）,3,输入,SW2 和 PMU PWROK,按下复位；不作用户按键
+按键,POWER,无,—,PMU 输入,SW1 → U2 PWRON,由 PMU 处理；不作 UI 输入
+屏电源,VDD,无,—,电源,LCD1-3,按12月6日硬件交接，U2.8 LDO2设计3.0 V；上屏前空载实测
+屏电源,VDDIO,无,—,电源,LCD1-4,按新交接同接 LDO2 3.0 V；第9页标1.8 V，第7页允许1.65～3.3 V且VIH≤VDDI，须确认主控信号兼容
+触摸电源,TP_VDD,无,—,电源,LCD1-17,按新交接同接 LDO2 3.0 V；空载测电压，检查I²C上拉域

@@ -108,3 +108,8 @@ python -X utf8 sim\portal_sim.py
 ## On-board simulation firmware
 
 The `board_sim` environment runs virtual-peripheral tests on the ESP32 while retaining real USB and Wi-Fi. It never drives external LCD/touch/PMU/PWM pins. Build and host checks are complete; this revision has not yet been flashed or accepted on the borrowed board. See [operation guide](DeskPetBringup/ESP32板上模拟测试操作说明.md) for commands and actual validation scope.
+
+
+## CatMate application source
+
+User-supplied teammate code is now collected under [CatMate](CatMate/README.md): LVGL UI, pet gestures, Pomodoro logic, calendar/weather/settings pages, desktop simulators and resources. See [integration notes](CatMate/docs/归总与对接说明.md). It is not yet connected to the existing board firmware. Earlier application-progress statements describe the original firmware; receipt of CatMate adds application sources but does not establish hardware integration or acceptance. Supplied ESP32 settings target N16R8, while the course board targets N16R2.

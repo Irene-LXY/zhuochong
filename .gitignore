@@ -20,3 +20,13 @@ DeskPetBringup/evidence/serial_link_test.json
 DeskPetBringup/evidence/validation_summary.json
 DeskPetBringup/evidence/wifi_*.txt
 DeskPetBringup/evidence/hardware_*
+
+# CatMate desktop and board-generated files
+.DS_Store
+*.o
+*.a
+*.pdb
+*.ilk
+CatMate/bench/catmate-*.sha256
+CatMate/**/weather-key
+CatMate/.config/
