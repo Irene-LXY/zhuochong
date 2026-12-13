@@ -27,7 +27,7 @@ class GPIO_PORT {
         #endif
         #endif
         #if ENABLE_GPIO_PWM
-        void _GPIO_PWM_init(uint8_t pin, uint8_t channel);
+        void _GPIO_PWM_init(uint8_t pin, uint8_t channel, uint32_t frequency = PWM_FREQ);
         void _GPIO_PWM_setDuty(uint8_t channel, uint8_t duty);
         #endif
 };

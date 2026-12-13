@@ -32,7 +32,7 @@
 /**********************
  *  STATIC PROTOTYPES
  **********************/
-static void disp_init(void);
+static bool disp_init(void);
 
 static void disp_flush(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_color_t * color_p);
 //static void gpu_fill(lv_disp_drv_t * disp_drv, lv_color_t * dest_buf, lv_coord_t dest_width,
@@ -58,7 +58,7 @@ void lv_port_disp_init(void)
     /*-------------------------
      * Initialize your display
      * -----------------------*/
-    disp_init();
+    if (!disp_init()) return;
 
     /*-----------------------------
      * Create a buffer for drawing
@@ -146,7 +146,12 @@ void lv_port_disp_init(void)
     disp_drv.draw_buf = &draw_buf;
     
     /*Required for Example 3)*/
+    #ifdef DESKPET_CATMATE
+    // Transfer only damaged rectangles even when both PSRAM buffers fit a full frame.
+    disp_drv.full_refresh = 0;
+    #else
     disp_drv.full_refresh = full_buffer ? 1 : 0;
+    #endif
 
 
     /* Set LVGL software rotation */
@@ -169,13 +174,17 @@ void lv_port_disp_init(void)
  **********************/
 
 /*Initialize your display and the required peripherals.*/
-static void disp_init(void)
+static bool disp_init(void)
 {
     Serial.println("[LVGL] lcd init...");
+    #ifdef DESKPET_CATMATE
+    tft.setBrightness(0);
+    if (!tft.init()) return false;
+    #else
     tft.init();
-    // tft.setRotation(1);
-    // tft.setBrightness(200);
+    #endif
     tft.fillScreen(TFT_BLACK);
+    return true;
     
 }
 
@@ -218,8 +227,15 @@ static void disp_flush(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_colo
 
         tft.startWrite();
         tft.setAddrWindow( area->x1, area->y1, w, h );
-        tft.pushColors( ( uint16_t * )&color_p->full, w * h, true );
+        tft.pushPixels( ( uint16_t * )&color_p->full, w * h, true );
         tft.endWrite();
+        #ifdef DESKPET_CATMATE
+        static bool lit = false;
+        if (!lit && lv_disp_flush_is_last(disp_drv)) {
+            tft.setBrightness(160);
+            lit = true;
+        }
+        #endif
     }
 
     /*IMPORTANT!!!

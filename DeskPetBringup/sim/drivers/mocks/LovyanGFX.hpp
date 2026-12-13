@@ -18,10 +18,12 @@ struct Panel_ST7789 {
     void setBus(Bus_SPI*){}void setLight(Light_PWM*){}
 };
 inline int draws=0,windowX=0,windowY=0,windowW=0,windowH=0,pixels=0;
+inline bool initOK=true;
+inline int inits=0, brightness=0;
 struct LGFX_Device {
-    void setPanel(Panel_ST7789*){}void init(){}void fillScreen(int){}
+    void setPanel(Panel_ST7789*){}bool init(){++inits;return initOK;}void setBrightness(uint8_t b){brightness=b;}void fillScreen(int){}
     void startWrite(){}void endWrite(){}
     void setAddrWindow(int x,int y,int w,int h){windowX=x;windowY=y;windowW=w;windowH=h;}
-    void pushColors(uint16_t*,uint32_t n,bool){++draws;pixels=int(n);}
+    void pushPixels(uint16_t*,uint32_t n,bool){++draws;pixels=int(n);}
 };
 }

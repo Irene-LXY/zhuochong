@@ -8,6 +8,10 @@
 #include "board_pins.h"
 #include "network_flow.h"
 #include "portal.h"
+#ifdef DESKPET_CATMATE
+#include "catmate/app.h"
+bool uiReady = false;
+#endif
 #ifdef DESKPET_BOARD_SIM
 #include "board_sim/cli.h"
 #endif
@@ -149,20 +153,29 @@ void printInfo() {
     Serial.printf("[INFO] model=%s flash=%u psram=%u free_psram=%u heap=%u\n",
         ESP.getChipModel(),ESP.getFlashChipSize(),ESP.getPsramSize(),ESP.getFreePsram(),ESP.getFreeHeap());
     Serial.printf("[INFO] network=%s ip=%s\n",flow.name(),WiFi.localIP().toString().c_str());
+#ifdef DESKPET_CATMATE
+    Serial.printf("[INFO] catmate=%s SD=disabled\n", uiReady ? "mounted" : "unavailable");
+#else
     Serial.println("[INFO] LCD/PMU/buzzer/SD deliberately disabled pending electrical verification");
+#endif
 }
 void scanI2C() {
 #ifdef DESKPET_BOARD_SIM
     Serial.println("[SIM] Physical I2C disabled; use sim power or sim touch");
     return;
 #else
+#ifndef DESKPET_CATMATE
     Wire.begin(Board::I2cSda,Board::I2cScl,100000);Wire.setTimeOut(20);
+#endif
     Serial.println("[LOG] I2C address scan (ACK only, no PMU register writes)");
     for(uint8_t a=8;a<120;++a){Wire.beginTransmission(a);if(Wire.endTransmission()==0)Serial.printf("[I2C] 0x%02X\n",a);}
 #endif
 }
 void setup() {
     Serial.begin(115200); // No while(!Serial): boot without computer.
+#ifdef DESKPET_CATMATE
+    uiReady = CatMateBoard::begin();
+#endif
     WiFi.persistent(false);WiFi.setAutoReconnect(false);WiFi.mode(WIFI_STA);
     char suffix[7];snprintf(suffix,sizeof(suffix),"%06X",unsigned(ESP.getEfuseMac() & 0xFFFFFF));
     apName=String("DeskPet-")+suffix;
@@ -192,6 +205,14 @@ void loop() {
     const bool hasIP=!waitingDisconnect && WiFi.status()==WL_CONNECTED &&
         uint32_t(WiFi.localIP())!=0 && WiFi.SSID()==String(connectionTarget.ssid);
     dispatch(flow.tick(millis(),hasIP));
+#ifdef DESKPET_CATMATE
+    if (CatMateBoard::poll(flow.state) &&
+        flow.state != NetworkFlow::State::ConnectingCandidate &&
+        flow.state != NetworkFlow::State::Saving &&
+        !(flow.state == NetworkFlow::State::Provisioning && serverRunning)) {
+        pendingProvision = true;
+    }
+#endif
     static String command;
     static bool commandOverflow=false;
 #ifdef DESKPET_BOARD_SIM

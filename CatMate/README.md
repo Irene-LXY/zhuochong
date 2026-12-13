@@ -28,7 +28,12 @@ CatMate 使用 LVGL 8.3.1，界面大小为 240 × 280。开始专注后，小�
 
 LVGL 源码与许可收录在 [vendor](vendor) 的固定版本归档中。中文字体使用 Noto Sans CJK SC 子集，见[字体许可](assets/OFL.txt)。
 
+## ESP32-S3-N16R2 整机
 
-## 仓库 integration
+在仓库根目录构建整机固件，使用现有的配网、显示、触摸和 PWM 驱动。
 
-See [integration notes](docs/归总与对接说明.md) for module ownership, Ports callbacks and Windows build steps. This source package is archived alongside the existing firmware; it is not yet a combined firmware. The supplied ESP32 environments target N16R8/OPI and must be adapted before use on the N16R2/QSPI course board.
+```sh
+pio run -d Chappie-Core/5.Firmware/SourceCode/ChappieCore -e catmate_n16r2
+```
+
+本目录的三个测试环境也改为 16 MiB Flash、2 MiB Quad PSRAM，并引用同一张分区表。请保留完整仓库目录。板型差异、Windows 构建和真机检查见[归总与对接说明](docs/归总与对接说明.md)。

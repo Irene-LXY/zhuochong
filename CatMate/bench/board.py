@@ -11,8 +11,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 SIZE = 16 * 1024 * 1024
-IMAGES = {'flash': 'catmate-headless-s3.bin', 'flash-spi': 'catmate-spi-s3.bin',
-          'flash-logic': 'catmate-logic-s3.bin'}
+IMAGES = {'flash': 'catmate-n16r2-headless-s3.bin', 'flash-spi': 'catmate-n16r2-spi-s3.bin',
+          'flash-logic': 'catmate-n16r2-logic-s3.bin'}
 
 
 def sha256(path):
@@ -122,7 +122,19 @@ def main():
             image = HERE / IMAGES[args.action]
             validate(image, image.with_suffix('.sha256'))
         writer = command if args.rom else command + ['-b', '460800']
-        subprocess.run(writer + ['write_flash', '0', str(image)], check=True)
+        if args.action == 'restore':
+            subprocess.run(writer + ['write_flash', '0', str(image)], check=True)
+            return
+        # esptool merge_bin fills gaps with 0xff. Skip the NVS sectors entirely.
+        data = image.read_bytes()
+        if not (0x10000 < len(data) <= 0x800000) or data[0x9000:0xe000] != b'\xff' * 0x5000:
+            raise SystemExit('测试镜像与 N16R2 工程分区不匹配，未写入。')
+        with tempfile.TemporaryDirectory() as folder:
+            start = Path(folder) / 'boot.bin'
+            app = Path(folder) / 'app.bin'
+            start.write_bytes(data[:0x9000])
+            app.write_bytes(data[0xe000:])
+            subprocess.run(writer + ['write_flash', '0', str(start), '0xe000', str(app)], check=True)
 
 
 if __name__ == '__main__':

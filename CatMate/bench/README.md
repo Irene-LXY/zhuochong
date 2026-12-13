@@ -1,6 +1,8 @@
 # ESP32-S3 测试
 
-测试配置面向 ESP32-S3-N16R8。安装 PlatformIO 后，在 `CatMate/` 下选择一种环境构建。下例生成串口逻辑测试的合并镜像和 SHA-256 校验文件。
+测试配置面向 ESP32-S3-N16R2（16 MiB Flash、2 MiB Quad PSRAM）。三个环境都从同一仓库的 ChappieCore 工程读取分区表，请勿只复制 CatMate 目录。整机请使用[单独的整机环境](../docs/归总与对接说明.md)。
+
+安装 PlatformIO 后，在 `CatMate/` 下选择一种环境构建。下例生成串口逻辑测试的合并镜像和 SHA-256 校验文件。
 
 ```sh
 pio run -e logic_s3 -t bench_image
@@ -11,6 +13,8 @@ pio run -e logic_s3 -t bench_image
 | `logic_s3` | `flash-logic` | 电脑安装 pyserial，运行 `python3 bench/logic.py --port "$PORT"` |
 | `headless_s3` | `flash` | 打开串口，输入 `bench` 跑一轮或 `bench20` 跑 20 轮 |
 | `spi_s3` | `flash-spi` | 接好屏幕后输入 `spi5`，确认红绿蓝色条与白边，再输入 `bench` |
+
+构建后镜像名带 `catmate-n16r2-` 前缀。旧版 N16R8 文件不能混用。确认实物模组型号，读出 16 MiB Flash 并不能确定 PSRAM 类型。`board.py` 的测试写入会跳过 NVS 区域。把合并镜像从零地址整段写入会覆盖该区域，`restore` 则仍会恢复完整备份。
 
 ## 连接和烧录
 

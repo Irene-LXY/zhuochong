@@ -7,7 +7,7 @@ from pathlib import Path
 
 def package_image(source, target, env):
     bench = Path(env.subst('$PROJECT_DIR')) / 'bench'
-    name = 'catmate-' + env['PIOENV'].replace('_', '-')
+    name = 'catmate-n16r2-' + env['PIOENV'].replace('_', '-')
     output = bench / (name + '.bin')
     temp = output.with_suffix('.tmp')
     esptool = Path(env.PioPlatform().get_package_dir('tool-esptoolpy')) / 'esptool.py'

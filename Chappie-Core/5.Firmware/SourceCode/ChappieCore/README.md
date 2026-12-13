@@ -1,5 +1,7 @@
 ﻿# 固件工程
 
+整机界面请用 `pio run -e catmate_n16r2`。此环境直接编译仓库内的 CatMate 应用与资源，运行原配网流程和实际 LVGL 驱动。需要完整的仓库目录，参见[整机接入说明](../../../../CatMate/docs/归总与对接说明.md)。
+
 默认使用 `network_only`：只测试 USB 串口和手机浏览器配网，不初始化未接外设。具体见 `NETWORK_ONLY.md`。
 
 显示环境 `esp32s3box` 使用项目自带的 `include/lv_conf.h`，无需修改 `.pio/libdeps`。首版关闭 FATFS、PNG、GIF，使用 C 数组资源。`src/ChappieCore/replacement/` 保留为原始模板，当前无需复制替换。
