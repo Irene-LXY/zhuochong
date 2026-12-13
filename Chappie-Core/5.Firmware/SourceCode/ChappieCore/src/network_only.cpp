@@ -8,6 +8,9 @@
 #include "board_pins.h"
 #include "network_flow.h"
 #include "portal.h"
+#ifdef DESKPET_BOARD_SIM
+#include "board_sim/cli.h"
+#endif
 
 struct Credentials { uint32_t magic; char ssid[33]; char password[65]; };
 constexpr uint32_t CONFIG_MAGIC = 0x44505431;
@@ -149,9 +152,14 @@ void printInfo() {
     Serial.println("[INFO] LCD/PMU/buzzer/SD deliberately disabled pending electrical verification");
 }
 void scanI2C() {
+#ifdef DESKPET_BOARD_SIM
+    Serial.println("[SIM] Physical I2C disabled; use sim power or sim touch");
+    return;
+#else
     Wire.begin(Board::I2cSda,Board::I2cScl,100000);Wire.setTimeOut(20);
     Serial.println("[LOG] I2C address scan (ACK only, no PMU register writes)");
     for(uint8_t a=8;a<120;++a){Wire.beginTransmission(a);if(Wire.endTransmission()==0)Serial.printf("[I2C] 0x%02X\n",a);}
+#endif
 }
 void setup() {
     Serial.begin(115200); // No while(!Serial): boot without computer.
@@ -160,9 +168,15 @@ void setup() {
     apName=String("DeskPet-")+suffix;
     if(!loadAPPassword())Serial.println("[LOG] Hotspot password NVS initialization failed");
     setupRoutes();dispatch(flow.begin(readConfig(),millis()));printInfo();
+#ifdef DESKPET_BOARD_SIM
+    boardSimBegin();
+#endif
     Serial.println("[HELP] info | provision | ap_info | scan | i2c (newline terminated)");
 }
 void loop() {
+#ifdef DESKPET_BOARD_SIM
+    boardSimTick(millis());
+#endif
     if(scanPending && WiFi.scanComplete()>=0){scanPending=false;scanReady=true;}
     if(serialScanPending && !scanPending && scanReady){
         Serial.printf("[SCAN] nearby_2.4GHz_networks=%d\n",WiFi.scanComplete());
@@ -179,10 +193,21 @@ void loop() {
         uint32_t(WiFi.localIP())!=0 && WiFi.SSID()==String(connectionTarget.ssid);
     dispatch(flow.tick(millis(),hasIP));
     static String command;
-    while(Serial.available()){
+    static bool commandOverflow=false;
+#ifdef DESKPET_BOARD_SIM
+    constexpr size_t commandLimit=1024;
+#else
+    constexpr size_t commandLimit=64;
+#endif
+    uint16_t serialBudget=256;
+    while(Serial.available() && serialBudget--){
         char c=Serial.read();
         if(c=='\n'){
+            if(commandOverflow){Serial.println("[ERROR] command too long; discarded");command="";commandOverflow=false;continue;}
             command.trim();
+#ifdef DESKPET_BOARD_SIM
+            if(boardSimCommand(command)){command="";continue;}
+#endif
             if(command=="info")printInfo();
             else if(command=="provision")pendingProvision=true;
             else if(command=="ap_info")Serial.printf("[SETUP] %s password=%s URL=http://192.168.4.1\n",apName.c_str(),apPassword.c_str());
@@ -193,7 +218,7 @@ void loop() {
             }
             else Serial.println("[HELP] info | provision | ap_info | scan | i2c");
             command="";
-        } else if(command.length()<64)command+=c;
+        } else if(!commandOverflow){if(command.length()<commandLimit)command+=c;else commandOverflow=true;}
     }
     delay(5);
 }

@@ -13,3 +13,8 @@ python -X utf8 sim\drivers\run_tests.py
 ```
 
 该测试编译本工程的实际 I2C、CST816、PWM、显示刷新及缓冲代码，外设接口由电脑模拟。实际接线、电压、触摸方向、SPI频率和声音效果仍需实物验证。
+
+
+## On-board mock peripherals
+
+`pio run -e board_sim` builds a separate firmware with real USB/Wi-Fi and mocked LCD, touch, PMU register operations and PWM. Send `sim help` over USB. No external peripheral GPIOs are driven by the simulation commands. The simulator is not a full LVGL UI or a validation of physical PSRAM or power rails. See the operation guide in the sibling DeskPetBringup folder.

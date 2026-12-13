@@ -3,7 +3,11 @@
 
 #ifdef ARDUINO
 #include <Arduino.h>
+#ifdef DESKPET_SIM_DRIVER_TU
+#include "board_sim/mocks/Wire.h"
+#else
 #include "Wire.h"
+#endif
 #endif
 
 /* I2C device scan function */

@@ -103,3 +103,8 @@ python -X utf8 sim\portal_sim.py
 ## 来源与许可
 
 底层参考 [Forairaaaaa/Chappie-Core](https://github.com/Forairaaaaa/Chappie-Core)，保留MIT许可证和原有版权声明。本仓库补充了主控板联网验收环境、手机网页配网、NVS配置管理及测试工具。LovyanGFX、LVGL和Arduino-ESP32等依赖遵循各自许可证。
+
+
+## On-board simulation firmware
+
+The `board_sim` environment runs virtual-peripheral tests on the ESP32 while retaining real USB and Wi-Fi. It never drives external LCD/touch/PMU/PWM pins. Build and host checks are complete; this revision has not yet been flashed or accepted on the borrowed board. See [operation guide](DeskPetBringup/ESP32板上模拟测试操作说明.md) for commands and actual validation scope.

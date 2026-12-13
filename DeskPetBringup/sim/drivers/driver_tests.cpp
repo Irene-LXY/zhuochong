@@ -94,12 +94,12 @@ int main(int argc,char** argv){
         TwoWire late;late.add(0x15);late.ackAfter=3;CTP lateTouch;
         expect("touch can appear during bounded startup retries",[&]{resetTime();lateTouch.begin(&late);return late.devices[0x15][0xFE]==0xFF && Mock::now<=3000;});
         expect("missing touch timeout handles millis wrap",[&]{resetTime(0xFFFFFFF0u);uint32_t start=millis();CTP t;t.begin(&absent);return uint32_t(millis()-start)<=3000;});
-        Pwm pwm;Mock::pwm.clear();pwm._GPIO_PWM_init(46,6);
-        expect("PWM initializes configured channel off",[]{for(auto& c:Mock::pwm)if(c.op=="duty" && c.first==6 && c.second==0)return true;return false;});
+        Pwm pwm;Mock::pwm.clear();pwm._GPIO_PWM_init(46,0);
+        expect("PWM initializes configured channel off",[]{for(auto& c:Mock::pwm)if(c.op=="duty" && c.first==0 && c.second==0)return true;return false;});
         expect("PWM timer configured and silenced before pin attach",[]{return Mock::pwm.size()==3 && Mock::pwm[0].op=="setup" && Mock::pwm[1].op=="duty" && Mock::pwm[2].op=="attach";});
-        pwm._GPIO_PWM_setDuty(6,255);
-        expect("PWM full duty routed to intended channel",[]{return Mock::pwm.back().first==6 && Mock::pwm.back().second==255;});
-        expect("buzzer test does not use backlight channel 7",[]{return Mock::pwm[0].first==6 || Mock::pwm[0].second==6;});
+        pwm._GPIO_PWM_setDuty(0,255);
+        expect("PWM full duty routed to intended channel",[]{return Mock::pwm.back().first==0 && Mock::pwm.back().second==255;});
+        expect("buzzer test uses different timer pair from backlight",[]{return Mock::pwm[0].first==0 && (Mock::pwm[0].first/2)!=(7/2);});
     }
     std::cout<<"RESULT "<<passed<<" passed, "<<failed<<" failed (mock peripherals, real driver source)\n";
     return failed?1:0;

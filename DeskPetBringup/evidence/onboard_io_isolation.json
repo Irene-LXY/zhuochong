@@ -1,0 +1,18 @@
+{
+  "check": "isolated_mock_driver_undefined_symbols",
+  "object": "board_sim_drivers.cpp.o",
+  "passed": true,
+  "undefined_symbols": [
+    "         U __stack_chk_fail",
+    "         U __stack_chk_guard",
+    "         U _ZN5Print5printEhi",
+    "         U _ZN5Print5printEPKc",
+    "         U _ZN5Print6printfEPKcz",
+    "         U _ZN5Print7printlnEhi",
+    "         U _ZN5Print7printlnEPKc",
+    "         U memcpy",
+    "         U memset",
+    "         U Serial"
+  ],
+  "board_run": false
+}

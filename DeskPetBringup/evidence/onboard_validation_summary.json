@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-13",
+  "board_run": false,
+  "flashed": false,
+  "status": "awaiting_identified_esp32_s3_connection",
+  "builds": {
+    "board_sim": {
+      "success": true,
+      "static_ram_bytes": 69460,
+      "flash_program_bytes": 772193,
+      "firmware_sha256": "b85a601cfbb1ce9a2bd7b62cd273d2817f8861973c018d1ae5a4f93c48303f6f",
+      "new_image_flashed": false
+    },
+    "network_only": {
+      "success": true,
+      "static_ram_bytes": 45972,
+      "flash_program_bytes": 737377,
+      "firmware_sha256": "d1929c6d6271ddffefc97b7c4a4a47d3e21a685967d6e0cdd4496aba9edc1701",
+      "new_image_flashed": false
+    },
+    "esp32s3box": {
+      "success": true,
+      "static_ram_bytes": 119008,
+      "flash_program_bytes": 615877,
+      "firmware_sha256": "17100d847113de606d12f10e24a117d1f6eec4785aa412cf6d158fb1dda38e72",
+      "new_image_flashed": false
+    }
+  },
+  "host_checks": {
+    "existing_drivers": 81,
+    "onboard_adapter": 42,
+    "onboard_cli": 12,
+    "selftest_checks_included_in_host_cli": 19
+  },
+  "physical_io_audit_passed": true,
+  "physical_peripherals_verified": false,
+  "notes": [
+    "Counts overlap and are not independent feature totals.",
+    "Virtual date/weather/pomodoro are demonstration models, not completed application services.",
+    "USB and Wi-Fi remain real when firmware runs on an ESP32."
+  ]
+}

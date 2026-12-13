@@ -11,10 +11,10 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--env',choices=['bringup','no_psram','network_only','esp32s3box'],default='network_only')
+    parser.add_argument('--env',choices=['bringup','no_psram','network_only','esp32s3box','board_sim'],default='network_only')
     parser.add_argument('--pio',default=str(Path(os.environ.get('USERPROFILE',str(Path.home()))) / '.platformio/penv/Scripts/platformio.exe'))
     args=parser.parse_args()
-    original=args.env in ['network_only','esp32s3box']
+    original=args.env in ['network_only','esp32s3box','board_sim']
     source_root=ROOT.parent/'Chappie-Core/5.Firmware/SourceCode/ChappieCore' if original else ROOT
     stage=Path(tempfile.gettempdir())/('DeskPetOriginalBuild' if original else 'DeskPetBringupBuild')
     stage.mkdir(parents=True,exist_ok=True)

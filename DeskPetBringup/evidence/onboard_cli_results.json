@@ -1,0 +1,490 @@
+{
+  "mode": "host_cli",
+  "board_run": false,
+  "checks": [
+    {
+      "name": "Every output labeled mock-only",
+      "passed": true
+    },
+    {
+      "name": "19 on-board selftest checks pass on host",
+      "passed": true
+    },
+    {
+      "name": "All selftest details pass",
+      "passed": true
+    },
+    {
+      "name": "Touch button edge and bounds",
+      "passed": true
+    },
+    {
+      "name": "Power failures stop writes",
+      "passed": true
+    },
+    {
+      "name": "Leap date rendered",
+      "passed": true
+    },
+    {
+      "name": "Weather cache marked stale after failure",
+      "passed": true
+    },
+    {
+      "name": "Pause preserves remaining time",
+      "passed": true
+    },
+    {
+      "name": "Timer completes, shows pet and muted output",
+      "passed": true
+    },
+    {
+      "name": "Timed beep stops",
+      "passed": true
+    },
+    {
+      "name": "Reset clock waits for sync",
+      "passed": true
+    },
+    {
+      "name": "Malformed parameters rejected",
+      "passed": true
+    }
+  ],
+  "events": [
+    {
+      "event": "reset",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "pmu_fault_0",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "pmu_fault_1",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "pmu_fault_2",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "pmu_fault_3",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "touch_valid",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "touch_outside",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "touch_release",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "touch_missing_timeout",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "touch_short_read",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "display_mode_0",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "display_mode_1",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "display_mode_2",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "pwm_order_and_channels",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "reject_invalid_date",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "leap_day",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "new_year",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "pomo_wrap",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "pomo_pause",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "check",
+      "name": "pomo_resume",
+      "passed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "test_summary",
+      "passed": 19,
+      "failed": 0,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "power",
+      "ok": true,
+      "reg28": 197,
+      "reg12": 133,
+      "writes": 2,
+      "display_allowed": true,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "power",
+      "ok": false,
+      "reg28": 165,
+      "reg12": 129,
+      "writes": 0,
+      "display_allowed": false,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "touch",
+      "pressed": true,
+      "x": 120,
+      "y": 200,
+      "demo_start_clicked": true,
+      "virtual_wait_ms": 0,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "touch",
+      "pressed": true,
+      "x": 120,
+      "y": 200,
+      "demo_start_clicked": false,
+      "virtual_wait_ms": 0,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "touch",
+      "pressed": false,
+      "x": -1,
+      "y": -1,
+      "demo_start_clicked": false,
+      "virtual_wait_ms": 0,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "touch",
+      "pressed": false,
+      "x": -1,
+      "y": -1,
+      "demo_start_clicked": false,
+      "virtual_wait_ms": 0,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "brightness",
+      "percent": 50,
+      "duty": 127,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "error",
+      "message": "brightness must be 0..100",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "virtual_time_set",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "virtual_time_advanced",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "status",
+      "clock_valid": true,
+      "virtual_time": "2028-02-29 00:00:00",
+      "pomo_state": "running",
+      "remaining_ms": 5000,
+      "beep_active": false,
+      "sound": true,
+      "brightness": 50,
+      "pet": "happy",
+      "weather_valid": false,
+      "weather_error": "",
+      "weather_cached": false,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "error",
+      "message": "invalid date/time (years 2000..2099)",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "weather_updated",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "error",
+      "message": "weather requires JSON string weather and numeric temperature",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "weather_failed",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "status",
+      "clock_valid": true,
+      "virtual_time": "2028-02-29 00:00:00",
+      "pomo_state": "running",
+      "remaining_ms": 5000,
+      "beep_active": false,
+      "sound": true,
+      "brightness": 50,
+      "pet": "happy",
+      "weather_valid": true,
+      "weather_error": "injected_request_failure",
+      "weather_cached": true,
+      "weather": "Sunny",
+      "temperature": 25,
+      "weather_age_ms": 0,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "pomo_reset",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "sound_set",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "pomo_started",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "pomo_paused",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "status",
+      "clock_valid": true,
+      "virtual_time": "2028-02-29 00:00:05",
+      "pomo_state": "paused",
+      "remaining_ms": 1500,
+      "beep_active": false,
+      "sound": false,
+      "brightness": 50,
+      "pet": "happy",
+      "weather_valid": true,
+      "weather_error": "injected_request_failure",
+      "weather_cached": true,
+      "weather": "Sunny",
+      "temperature": 25,
+      "weather_age_ms": 5500,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "pomo_resumed",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "pomodoro_done",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "beep_muted",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "status",
+      "clock_valid": true,
+      "virtual_time": "2028-02-29 00:00:07",
+      "pomo_state": "done",
+      "remaining_ms": 0,
+      "beep_active": false,
+      "sound": false,
+      "brightness": 50,
+      "pet": "celebrate",
+      "weather_valid": true,
+      "weather_error": "injected_request_failure",
+      "weather_cached": true,
+      "weather": "Sunny",
+      "temperature": 25,
+      "weather_age_ms": 7000,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "sound_set",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "beep_requested_100ms",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "beep_stopped",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "status",
+      "clock_valid": true,
+      "virtual_time": "2028-02-29 00:00:07",
+      "pomo_state": "done",
+      "remaining_ms": 0,
+      "beep_active": false,
+      "sound": true,
+      "brightness": 50,
+      "pet": "celebrate",
+      "weather_valid": true,
+      "weather_error": "injected_request_failure",
+      "weather_cached": true,
+      "weather": "Sunny",
+      "temperature": 25,
+      "weather_age_ms": 7100,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "error",
+      "message": "brightness must be 0..100",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "error",
+      "message": "raw coordinates must be 0..4095",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "error",
+      "message": "demo seconds must be 1..3600",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "clock_waiting_for_sync",
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    },
+    {
+      "event": "status",
+      "clock_valid": false,
+      "pomo_state": "done",
+      "remaining_ms": 0,
+      "beep_active": false,
+      "sound": true,
+      "brightness": 50,
+      "pet": "celebrate",
+      "weather_valid": true,
+      "weather_error": "injected_request_failure",
+      "weather_cached": true,
+      "weather": "Sunny",
+      "temperature": 25,
+      "weather_age_ms": 7100,
+      "mode": "simulation",
+      "physical_peripherals_driven": false
+    }
+  ],
+  "success": true
+}

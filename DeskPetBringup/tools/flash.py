@@ -8,7 +8,7 @@ import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
-parser.add_argument('--env',choices=['bringup','no_psram','network_only'],default='network_only')
+parser.add_argument('--env',choices=['bringup','no_psram','network_only','board_sim'],default='network_only')
 parser.add_argument('--port')
 parser.add_argument('--write',action='store_true')
 args=parser.parse_args()
