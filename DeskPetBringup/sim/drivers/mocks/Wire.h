@@ -12,6 +12,7 @@ public:
     int nack=0, shortRead=-1, ackAfter=0, probes=0;
     uint16_t timeout=0;
     bool stop=true;
+    bool begin(int,int,int){return true;}
     void setTimeOut(uint16_t ms){timeout=ms;}
     void beginTransmission(uint8_t a){address=a;tx.clear();}
     size_t write(uint8_t b){tx.push_back(b);return 1;}

@@ -22,6 +22,6 @@ struct LGFX_Device {
     void setPanel(Panel_ST7789*){}void init(){}void fillScreen(int){}
     void startWrite(){}void endWrite(){}
     void setAddrWindow(int x,int y,int w,int h){windowX=x;windowY=y;windowW=w;windowH=h;}
-    void pushColors(uint16_t*,uint32_t n,bool){++draws;pixels=int(n);}
+    void pushPixels(uint16_t*,uint32_t n,bool){++draws;pixels=int(n);}
 };
 }

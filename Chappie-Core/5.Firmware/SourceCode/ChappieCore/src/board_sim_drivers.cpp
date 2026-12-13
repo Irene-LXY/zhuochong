@@ -13,22 +13,16 @@
 #include "ChappieCore/HARDWARE-PORT/I2C_PORT/I2C_PORT.cpp"
 #include "ChappieCore/HARDWARE-PORT/GPIO_PORT/GPIO_PORT.cpp"
 #include "ChappieCore/CTP_driver/CTP_driver.hpp"
+#include "ChappieCore/PanelPower.h"
 #include "ChappieCore/lv_porting/lv_port_disp.cpp"
 namespace BoardSim {
-class Bus:public I2C_PORT { public:using I2C_PORT::_I2C_init;using I2C_PORT::_I2C_readBuff;using I2C_PORT::_I2C_write1Byte; };
 class Pwm:public GPIO_PORT { public:using GPIO_PORT::_GPIO_PWM_init;using GPIO_PORT::_GPIO_PWM_setDuty; };
 PowerResult power(int fault){
     SimMock::reset();TwoWire wire;wire.present=fault!=1;wire.shortRead=fault==2?0:-1;wire.ignoreWrites=fault==3;
     wire.regs[0x28]=0xA5;wire.regs[0x12]=0x81;
-    Bus bus;bus._I2C_init(&wire,0x34);PowerResult r;uint8_t value=0;
-    // Register algorithm follows the supplied hardware handoff, mock-only.
-    bool ok=bus._I2C_readBuff(0x28,1,&value);
-    if(ok)ok=bus._I2C_write1Byte(0x28,uint8_t((value&0x0F)|0xC0));
-    if(ok)ok=bus._I2C_readBuff(0x28,1,&value) && (value&0xF0)==0xC0;
-    if(ok)ok=bus._I2C_readBuff(0x12,1,&value);
-    if(ok)ok=bus._I2C_write1Byte(0x12,uint8_t(value|0x04));
-    if(ok)ok=bus._I2C_readBuff(0x12,1,&value) && (value&0x04)!=0;
-    r.ok=ok;r.voltageReg=wire.regs[0x28];r.enableReg=wire.regs[0x12];r.writes=wire.writes;return r;
+    PowerResult r;
+    r.ok=PanelPower{}.enable(wire);
+    r.voltageReg=wire.regs[0x28];r.enableReg=wire.regs[0x12];r.writes=wire.writes;return r;
 }
 TouchResult touch(int x,int y,bool pressed,int fault){
     SimMock::reset();TwoWire wire;wire.present=fault!=1;CTP ctp;TouchResult r;
@@ -54,11 +48,10 @@ DisplayResult display(int mode){
     r.paused=lgfx::draws==before;r.acks=flushAcks;disp_enable_update();return r;
 }
 PwmResult pwm(int brightness,bool beep){
-    SimMock::reset();Pwm p;PwmResult r;p._GPIO_PWM_init(46,0);
+    SimMock::reset();Pwm p;PwmResult r;p._GPIO_PWM_init(46,0,4000);
     r.order=SimMock::callCount==3 && SimMock::calls[0].op==0 && SimMock::calls[1].op==1 && SimMock::calls[1].value==0 && SimMock::calls[2].op==2;
     r.duty=brightness*255/100;r.buzzerDuty=beep?128:0;
-    // Explicit mock 4kHz; generic helper above is still fixed at 5kHz.
-    ledcSetup(0,4000,8);p._GPIO_PWM_setDuty(0,r.buzzerDuty);
+    p._GPIO_PWM_setDuty(0,r.buzzerDuty);
     ledcSetup(7,44100,8);ledcWrite(7,0);ledcAttachPin(48,7);ledcWrite(7,r.duty);
     return r;
 }

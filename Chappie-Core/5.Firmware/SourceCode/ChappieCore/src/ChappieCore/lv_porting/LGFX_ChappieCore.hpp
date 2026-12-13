@@ -67,7 +67,11 @@ public:
       cfg.spi_host = SPI3_HOST;     // 使用するSPIを選択  ESP32-S2,C3 : SPI2_HOST or SPI3_HOST / ESP32 : VSPI_HOST or HSPI_HOST
       // ※ ESP-IDFバージョンアップに伴い、VSPI_HOST , HSPI_HOSTの記述は非推奨になるため、エラーが出る場合は代わりにSPI2_HOST , SPI3_HOSTを使用してください。
       cfg.spi_mode = 2;             // SPI通信モードを設定 (0 ~ 3)
+#ifdef DESKPET_CATMATE
+      cfg.freq_write = 5000000; // First-board SPI clock from the course hardware handoff.
+#else
       cfg.freq_write = 80000000;    // 送信時のSPIクロック (最大80MHz, 80MHzを整数で割った値に丸められます)
+#endif
       cfg.freq_read  = 16000000;    // 受信時のSPIクロック
       cfg.spi_3wire  = true;        // 受信をMOSIピンで行う場合はtrueを設定
       cfg.use_lock   = true;        // トランザクションロックを使用する場合はtrueを設定
@@ -101,7 +105,11 @@ public:
       cfg.offset_rotation  =     0;  // 回転方向の値のオフセット 0~7 (4~7は上下反転)
       cfg.dummy_read_pixel =     8;  // ピクセル読出し前のダミーリードのビット数
       cfg.dummy_read_bits  =     1;  // ピクセル以外のデータ読出し前のダミーリードのビット数
+#ifdef DESKPET_CATMATE
+      cfg.readable         = false; // Write-only panel, no MISO.
+#else
       cfg.readable         =  true;  // データ読出しが可能な場合 trueに設定
+#endif
       cfg.invert           = true;  // パネルの明暗が反転してしまう場合 trueに設定
       cfg.rgb_order        = true;  // パネルの赤と青が入れ替わってしまう場合 trueに設定
       cfg.dlen_16bit       = false;  // 16bitパラレルやSPIでデータ長を16bit単位で送信するパネルの場合 trueに設定
